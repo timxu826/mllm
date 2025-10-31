@@ -22,6 +22,19 @@ if(MSVC)
 else()
     add_compile_options(-Wno-deprecated-declarations)
 endif()
+
+
+if(DEBUG)
+    if(MSVC)
+        message(STATUS "Using MSVC as the compiler")
+        # enable debug info on MSVC
+        add_compile_options(/Zi)
+    else()
+        # add -g for debug symbols on GCC/Clang
+        add_compile_options(-g -Wno-deprecated-declarations)
+    endif()
+endif()
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})

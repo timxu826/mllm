@@ -946,7 +946,7 @@ std::vector<Tensor> QNNBackend::runLayer(Layer *layer, std::vector<Tensor> input
                     kv_cache_map[layer->name_] = layer->op_;
                 } else {
 #ifdef DEBUGPRINT
-                    std::cout << name_ << " is shared used" << std::endl;
+                    std::cout << layer->name_ << " is shared used" << std::endl;
 #endif
                     // for the decoding part, we need to get created op from global container
                     layer->op_ = kv_cache_map[layer->name_];
